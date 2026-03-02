@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Check Attendance</h2>
+
+    <form method="post">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <button>Check</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <b>{{ result.name }}</b><br>
+        Present: {{ result.present }} / {{ result.total }} days<br>
+        Attendance: {{ result.percentage }}%
+    </div>
+    {% endif %}
+
+    <a href="/" class="btn secondary">Back</a>
+</div>
+</body>
+</html>
